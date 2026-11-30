@@ -40,5 +40,12 @@
     "local": "Produção/Campo",
     "arquivo": "dados/impressora-06.json",
     "pdf": "pdf/Páginas Impressas · produção campo.pdf"
+},
+    {
+    "id": "impressora-07",
+    "nome": "Laboratório Pulsa",
+    "local": "Laboratório Pulsa",
+    "arquivo": "dados/impressora-07.json",
+    "pdf": "pdf/Páginas Impressas · laboratório pulsa.pdf"
 }
 ]

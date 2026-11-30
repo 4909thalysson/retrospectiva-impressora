@@ -167,7 +167,8 @@
         cqb: "impressora-02",
         contabilidade: "impressora-04",
         producaoarmazem: "impressora-05",
-        producaocampo: "impressora-06"
+        producaocampo: "impressora-06",
+        qualidadelaboratorio: "impressora-07"
       };
       var normalizedSector = normalize(person.setor).replace(/[^a-z0-9]/g, "");
       var printer = printerBySector[normalizedSector];

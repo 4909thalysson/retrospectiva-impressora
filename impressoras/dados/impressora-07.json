@@ -1,0 +1,160 @@
+
+{
+  "id": "impressora-07",
+  "leituras": [
+    {
+      "data": "30/11/2026",
+      "numero": 1,
+      "impressora": "DCP-L3560CDW series",
+      "setor": "Laboratório Pulsa",
+      "contador_anterior": 5084,
+      "contador_atual": 5086,
+      "diferenca": 2,
+      "toner": 80,
+      "troca": null
+    },
+    {
+      "data": "27/11/2026",
+      "numero": 1,
+      "impressora": "DCP-L3560CDW series",
+      "setor": "Laboratório Pulsa",
+      "contador_anterior": 4859,
+      "contador_atual": 5084,
+      "diferenca": 225,
+      "toner": 82,
+      "troca": null
+    },
+    {
+      "data": "23/11/2026",
+      "numero": 1,
+      "impressora": "DCP-L3560CDW series",
+      "setor": "Laboratório Pulsa",
+      "contador_anterior": 4775,
+      "contador_atual": 4859,
+      "diferenca": 84,
+      "toner": 84,
+      "troca": null
+    },
+    {
+      "data": "16/11/2026",
+      "numero": 1,
+      "impressora": "DCP-L3560CDW series",
+      "setor": "Laboratório Pulsa",
+      "contador_anterior": 4749,
+      "contador_atual": 4775,
+      "diferenca": 26,
+      "toner": null,
+      "troca": null
+    },
+    {
+      "data": "10/11/2026",
+      "numero": 1,
+      "impressora": "DCP-L3560CDW series",
+      "setor": "Laboratório Pulsa",
+      "contador_anterior": 4700,
+      "contador_atual": 4749,
+      "diferenca": 49,
+      "toner": null,
+      "troca": null
+    },
+    {
+      "data": "04/11/2026",
+      "numero": 1,
+      "impressora": "DCP-L3560CDW series",
+      "setor": "Laboratório Pulsa",
+      "contador_anterior": 4637,
+      "contador_atual": 4700,
+      "diferenca": 63,
+      "toner": 100,
+      "troca": null
+    },
+    {
+      "data": "29/10/2026",
+      "numero": 1,
+      "impressora": "DCP-L3560CDW series",
+      "setor": "Laboratório Pulsa",
+      "contador_anterior": 4626,
+      "contador_atual": 4637,
+      "diferenca": 11,
+      "toner": 100,
+      "troca": null
+    },
+    {
+      "data": "28/10/2026",
+      "numero": 1,
+      "impressora": "DCP-L3560CDW series",
+      "setor": "Laboratório Pulsa",
+      "contador_anterior": 4617,
+      "contador_atual": 4626,
+      "diferenca": 9,
+      "toner": 100,
+      "troca": null
+    },
+    {
+      "data": "27/10/2026",
+      "numero": 1,
+      "impressora": "DCP-L3560CDW series",
+      "setor": "Laboratório Pulsa",
+      "contador_anterior": 4612,
+      "contador_atual": 4617,
+      "diferenca": 5,
+      "toner": 100,
+      "troca": "27/10/2026, 09:48:27"
+    },
+    {
+      "data": "26/10/2026",
+      "numero": 1,
+      "impressora": "DCP-L3560CDW series",
+      "setor": "Laboratório Pulsa",
+      "contador_anterior": 4603,
+      "contador_atual": 4612,
+      "diferenca": 9,
+      "toner": 10,
+      "troca": null
+    },
+    {
+      "data": "23/10/2026",
+      "numero": 1,
+      "impressora": "DCP-L3560CDW series",
+      "setor": "Laboratório Pulsa",
+      "contador_anterior": 4553,
+      "contador_atual": 4603,
+      "diferenca": 50,
+      "toner": 10,
+      "troca": null
+    },
+    {
+      "data": "22/10/2026",
+      "numero": 1,
+      "impressora": "DCP-L3560CDW series",
+      "setor": "Laboratório Pulsa",
+      "contador_anterior": 4528,
+      "contador_atual": 4553,
+      "diferenca": 25,
+      "toner": 10,
+      "troca": null
+    },
+    {
+      "data": "20/10/2026",
+      "numero": 1,
+      "impressora": "DCP-L3560CDW series",
+      "setor": "Laboratório Pulsa",
+      "contador_anterior": 4521,
+      "contador_atual": 4528,
+      "diferenca": 7,
+      "toner": 10,
+      "troca": null
+    },
+    {
+      "data": "19/10/2026",
+      "numero": 1,
+      "impressora": "DCP-L3560CDW series",
+      "setor": "Laboratório Pulsa",
+      "contador_anterior": 0,
+      "contador_atual": 4521,
+      "diferenca": 4521,
+      "toner": null,
+      "troca": null
+    }
+  ]
+}
