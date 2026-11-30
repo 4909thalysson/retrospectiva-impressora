@@ -13,6 +13,14 @@
 3. Acesse `http://localhost:8000`.
 4. Escolha Impressoras, Demandas Pipefy ou Por setor.
 
+## Base Pipefy atualizada em 30/11/2026
+- `pipefy/chamados.json`: 1.938 registros (1.881 da base anterior + 57 registros de novembro).
+- `pipefy/dados/dados.js` e `pipefy/dados.js`: indicadores agregados recalculados até 30/11/2026.
+- `pipefy/build_data.py`: script para reconstruir os indicadores a partir do JSON atualizado e do Excel usado no ranking mensal; ele não acrescenta registros ao JSON.
+- O total inclui 1.923 chamados concluídos e 15 sem data de conclusão.
+- A classificação é contada por marcadores de tipo; registros sem marcador de Sistema/Infra/Gov ficam em “sem classificação”.
+- O total geral de solicitantes não foi recalculado, pois a base histórica JSON não contém nomes. A apresentação passou a mostrar o ranking de solicitantes do recorte de novembro, que está disponível na planilha.
+
 ## Atualização da base Pipefy
 Na Visão geral, selecione o arquivo `.xlsx` exportado do Pipefy. O arquivo deve conter uma aba `Report` com os campos:
 - Solicitante

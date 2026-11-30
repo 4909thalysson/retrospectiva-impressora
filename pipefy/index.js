@@ -2,6 +2,14 @@
 (function () {
   'use strict';
 
+  var DATA_VERSION = '2026-11-30';
+  try {
+    if (localStorage.getItem('gi_pipefy_data_version') !== DATA_VERSION) {
+      localStorage.removeItem('gi_pipefy_dados');
+      localStorage.removeItem('gi_pipefy_records');
+      localStorage.setItem('gi_pipefy_data_version', DATA_VERSION);
+    }
+  } catch (e) {}
   var D = JSON.parse(localStorage.getItem('gi_pipefy_dados') || 'null') || window.DADOS;
   var SLIDE_MS = 8000;
   var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -37,7 +45,7 @@
   var picoMes = D.mensal.reduce(function (a, b) { return b.abertos > a.abertos ? b : a; });
   var picoMesObj = { m: +picoMes.mes.slice(5), y: +picoMes.mes.slice(0, 4) };
   var diasPeriodo = Math.round((new Date(D.periodo.fim) - new Date(D.periodo.inicio)) / 864e5) + 1;
-  var porSemana = Math.round(D.total / (diasPeriodo / 7));
+  var porSemana = Math.round((D.concluidos || D.total) / (diasPeriodo / 7));
   var diasUteis = D.diaSemana.slice(0, 5).reduce(function (a, b) { return a + b; }, 0);
   var horarioComercial = D.hora.slice(7, 19).reduce(function (a, b) { return a + b; }, 0);
   var tipoMax = [['Sistema', D.tipos.sistema], ['Infra', D.tipos.infra], ['Governança', D.tipos.gov]]
@@ -71,8 +79,8 @@
     { theme: 't-cyan', html: function () {
       return rise(0, '<p class="kicker">No total</p>') +
         rise(1, '<div class="mega" data-count="' + D.total + '">0</div>') +
-        rise(2, '<h2 class="title">chamados <em>concluídos</em></h2>') +
-        rise(3, '<p class="lead"><b>' + n(D.anos['2025']) + '</b> abertos em 2025 e <b>' + n(D.anos['2026']) + '</b> em 2026, vindos de <b>' + D.nSolicitantes + ' pessoas</b> em <b>' + D.nSetores + ' setores</b>.</p>');
+        rise(2, '<h2 class="title">chamados <em>registrados</em></h2>') +
+        rise(3, '<p class="lead"><b>' + n(D.anos['2025']) + '</b> registrados em 2025 e <b>' + n(D.anos['2026']) + '</b> em 2026, distribuídos por <b>' + D.nSetores + ' setores</b>.</p>');
     } },
 
     /* 2 · ritmo */
@@ -80,7 +88,7 @@
       return rise(0, '<p class="kicker">No ritmo</p>') +
         rise(1, '<div class="mega md"><span data-count="' + porSemana + '">0</span><small>por semana</small></div>') +
         rise(2, '<h2 class="title">Uma fila que <em>nunca dorme</em>.</h2>') +
-        rise(3, '<p class="lead">Em média, a TI fechou cerca de <b>' + porSemana + ' chamados por semana</b>, durante <b>' + Math.round(diasPeriodo / 7) + ' semanas</b> seguidas.</p>');
+        rise(3, '<p class="lead">A equipe concluiu cerca de <b>' + porSemana + ' chamados por semana</b>, ao longo de <b>' + Math.round(diasPeriodo / 7) + ' semanas</b>.</p>');
     } },
 
     /* 3 · tipo de demanda */
@@ -114,10 +122,10 @@
 
     /* 6 · solicitante */
     { theme: 't-rose', html: function () {
-      var s = D.solicitantes;
-      return rise(0, '<p class="kicker">Cliente mais frequente</p>') +
-        rise(1, '<div class="mega md" data-count="' + s[0].qtd + '">0</div>') +
-        rise(2, '<h2 class="title"><em>' + esc(s[0].nome) + '</em> foi quem mais acionou a TI.</h2>') +
+      var s = D.solicitantesNovembro || [];
+      return rise(0, '<p class="kicker">Solicitantes · novembro de 2026</p>') +
+        rise(1, '<div class="mega md" data-count="' + (s[0] ? s[0].qtd : 0) + '">0</div>') +
+        rise(2, '<h2 class="title"><em>' + esc(s[0] ? s[0].nome : 'Novembro') + '</em> foi quem mais acionou a TI no recorte.</h2>') +
         rise(3, '<p class="lead">Em seguida: ' + s.slice(1, 4).map(function (x) { return '<b>' + esc(x.nome) + '</b> (' + x.qtd + ')'; }).join(', ') + '.</p>');
     } },
 
@@ -273,7 +281,7 @@
 
     // rodapé
     ctx.fillStyle = 'rgba(244,241,234,.14)'; ctx.fillRect(M, 1740, W - M * 2, 2);
-    txt(ctx, D.nSolicitantes + ' pessoas · ' + D.nSetores + ' setores · ' + (D.unidades.length) + ' unidades', M, 1810, '500 32px ' + FONT_B, PAPER);
+    txt(ctx, D.nSetores + ' setores · ' + D.unidades.length + ' unidades · atualizado até ' + dataCurta(D.periodo.fim), M, 1810, '500 32px ' + FONT_B, PAPER);
     txt(ctx, 'Equipe do GI · Cambaí', M, 1858, '500 28px ' + FONT_B, MUT);
   }
 

@@ -92,10 +92,11 @@
       var unit = (r.unidade || 'Não informada').trim();
       units[unit] = (units[unit] || 0) + 1;
       var td = String(r.tipoDemanda || '');
-      if (/sistema/i.test(td)) types.sistema++;
-      else if (/infra/i.test(td)) types.infra++;
-      else if (/gov|governança/i.test(td)) types.gov++;
-      else types.other++;
+      var hasSystem = /sistema/i.test(td), hasInfra = /infra/i.test(td), hasGov = /gov|governança/i.test(td);
+      if (hasSystem) types.sistema++;
+      if (hasInfra) types.infra++;
+      if (hasGov) types.gov++;
+      if (!hasSystem && !hasInfra && !hasGov) types.other++;
       var key = x.created.getFullYear() + '-' + String(x.created.getMonth()+1).padStart(2,'0');
       months[key] = (months[key] || 0) + 1;
       hours[x.created.getHours()]++;

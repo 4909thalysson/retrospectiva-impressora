@@ -25,27 +25,30 @@ function median(a){if(!a.length)return 0;a=a.slice().sort(function(x,y){return x
 function buildSummary(records){
  var valid=records.filter(function(r){return r.criadoEm;});
  var dates=valid.map(function(r){return new Date(r.criadoEm)}).filter(function(d){return !isNaN(d)}).sort(function(a,b){return a-b});
- var cats={},sectors={},units={},requesters={},months={},hours=Array(24).fill(0),week=Array(7).fill(0),dur=[];
+ var cats={},sectors={},allSectors={},units={},requesters={},novRequesters={},months={},finishedMonths={},hours=Array(24).fill(0),week=Array(7).fill(0),dur=[];
  var types={sistema:0,infra:0,gov:0,semClassificacao:0},years={},peak={data:'',qtd:0};
  valid.forEach(function(r){
   var d=new Date(r.criadoEm),cat=r.categoria||'Sem categoria',s=r.setor||'Não informado',u=r.unidade||'Não informada',p=r.solicitante||'Não informado';
-  cats[cat]=(cats[cat]||0)+1;if(s!=='GI | TI')sectors[s]=(sectors[s]||0)+1;units[u]=(units[u]||0)+1;requesters[p]=(requesters[p]||0)+1;
-  var td=r.tipoDemanda||'';if(/sistema/i.test(td))types.sistema++;else if(/infra/i.test(td))types.infra++;else if(/gov|governança/i.test(td))types.gov++;else types.semClassificacao++;
+  cats[cat]=(cats[cat]||0)+1;var rawSector=String(r.setor||'').trim();if(rawSector)allSectors[rawSector]=(allSectors[rawSector]||0)+1;if(s!=='GI | TI'&&s!=='Não informado')sectors[s]=(sectors[s]||0)+1;units[u]=(units[u]||0)+1;if(p!=='Não informado')requesters[p]=(requesters[p]||0)+1;if(d.getFullYear()===2026&&d.getMonth()===10&&p!=='Não informado')novRequesters[p]=(novRequesters[p]||0)+1;
+  var td=r.tipoDemanda||'',hasSystem=/sistema/i.test(td),hasInfra=/infra/i.test(td),hasGov=/gov|governança/i.test(td);if(hasSystem)types.sistema++;if(hasInfra)types.infra++;if(hasGov)types.gov++;if(!hasSystem&&!hasInfra&&!hasGov)types.semClassificacao++;
   var mk=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');months[mk]=(months[mk]||0)+1;hours[d.getHours()]++;week[(d.getDay()+6)%7]++;
+  if(r.finalizadoEm){var fd=new Date(r.finalizadoEm);if(!isNaN(fd)){var fmk=fd.getFullYear()+'-'+String(fd.getMonth()+1).padStart(2,'0');finishedMonths[fmk]=(finishedMonths[fmk]||0)+1;}}
   var y=String(d.getFullYear());years[y]=(years[y]||0)+1;
   var day=d.toISOString().slice(0,10);if((peak.qtd||0)<1)peak.data=day;var dayCounts=buildSummary.dayCounts||(buildSummary.dayCounts={});dayCounts[day]=(dayCounts[day]||0)+1;if(dayCounts[day]>peak.qtd)peak={data:day,qtd:dayCounts[day]};
   if(r.finalizadoEm){var h=(new Date(r.finalizadoEm)-d)/3600000;if(isFinite(h)&&h>=0)dur.push(h);}
  });
  buildSummary.dayCounts=null;
  var arr=function(o){return Object.keys(o).map(function(k){return {nome:k,qtd:o[k]}}).sort(function(a,b){return b.qtd-a.qtd})};
- var monthly=Object.keys(months).sort().map(function(k){return {mes:k,abertos:months[k],concluidos:months[k]}});
+ var arrNov=function(o){return Object.keys(o).map(function(k){return {nome:k,qtd:o[k]}}).sort(function(a,b){return b.qtd-a.qtd})};
+ var monthKeys=Object.keys(months).concat(Object.keys(finishedMonths)).filter(function(k,i,a){return a.indexOf(k)===i;}).sort();
+ var monthly=monthKeys.map(function(k){return {mes:k,abertos:months[k]||0,concluidos:finishedMonths[k]||0};});
  var totalDays=dates.length?Math.max(1,Math.round((dates[dates.length-1]-dates[0])/86400000)+1):1;
  var tiposCount=types.sistema+types.infra+types.gov;
  return {
   periodo:{inicio:dates.length?dates[0].toISOString().slice(0,10):'',fim:dates.length?dates[dates.length-1].toISOString().slice(0,10):'',geradoEm:new Date().toISOString().slice(0,10)},
-  total:valid.length,anos:years,nSetores:Object.keys(sectors).length,nSolicitantes:Object.keys(requesters).length,
+  total:valid.length,concluidos:valid.filter(function(r){return !!r.finalizadoEm;}).length,abertos:valid.filter(function(r){return !r.finalizadoEm;}).length,anos:years,nSetores:Object.keys(allSectors).length,nSolicitantes:Object.keys(requesters).length,
   tipos:types,categorias:arr(cats),setores:arr(sectors),internoGI:records.filter(function(r){return /GI\\s*[|·]\\s*TI/i.test(r.setor||'')}).length,
-  solicitantes:arr(requesters).slice(0,5),mensal:monthly,hora:hours,diaSemana:week,diaPico:peak,
+  solicitantes:arr(requesters).slice(0,5),solicitantesNovembro:arrNov(novRequesters).slice(0,5),nSolicitantesNovembro:Object.keys(novRequesters).length,mensal:monthly,hora:hours,diaSemana:week,diaPico:peak,
   tempo:{medianaH:median(dur),mediaH:dur.length?dur.reduce(function(a,b){return a+b},0)/dur.length:0,pctAte1h:dur.length?dur.filter(function(x){return x<=1}).length/dur.length*100:0,pctMesmoDia:dur.length?dur.filter(function(x){return x<24}).length/dur.length*100:0,pctAte7d:dur.length?dur.filter(function(x){return x<=168}).length/dur.length*100:0,pctMais30d:dur.length?dur.filter(function(x){return x>720}).length/dur.length*100:0},
   unidades:arr(units),curiosidades:{maisRapidoSeg:0,maisRapidoProb:'',maisRapidoSetor:'',maisLongoDias:dur.length?Math.max.apply(null,dur)/24:0,maisLongoProb:'',fimDeSemana:week[5]+week[6],foraHorario:0,foraExpediente:0}
  };
