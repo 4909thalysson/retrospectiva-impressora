@@ -56,7 +56,14 @@ A aba `PAINEL` não é necessária para os cálculos: os indicadores são recalc
 - `config-publico.js`: configuração do endereço público e de links externos opcionais.
 - `index.html` / `central.js`: gerador de QR Code geral e de QR Codes individuais, que abrem o acesso com o código do colaborador preenchido.
 
-Após a identificação, a página incorpora as apresentações interativas de `pipefy/` e `impressoras/`. Jason Leonel Lima De Souza e Rafael Lima Pacheco também recebem uma mensagem de abertura personalizada antes das apresentações. A apresentação do Pipefy relaciona os nomes de `colaboradores.json` às variações registradas em `chamados.json` por meio do mapeamento em `pipefy/setores.js`. Se ainda não houver dados para um setor, a página informa isso em vez de mostrar a retrospectiva de outro setor. A apresentação de Impressoras inicia automaticamente e seleciona uma impressora com o mesmo nome do setor, quando disponível.
+Após a identificação, a página mostra primeiro as apresentações interativas liberadas de `pipefy/` e `impressoras/`. Abaixo delas há um card que abre o caça-palavras sob demanda. Jason Leonel Lima De Souza e Rafael Lima Pacheco também recebem uma mensagem personalizada depois das apresentações. A apresentação do Pipefy relaciona os nomes de `colaboradores.json` às variações registradas em `chamados.json` por meio do mapeamento em `pipefy/setores.js`. Se ainda não houver dados para um setor, a página informa isso em vez de mostrar a retrospectiva de outro setor. A apresentação de Impressoras inicia automaticamente e seleciona uma impressora com um nome correspondente ao setor, quando disponível.
+
+### Desafio de caça-palavras
+
+- `desafio-palavras.js` oferece três versões, selecionadas pelo código numérico do colaborador, sem serviço externo ou backend.
+- O desafio só abre quando a pessoa seleciona o botão no card que aparece abaixo das apresentações. Cada versão tem três palavras; o colaborador pode selecioná-las por toque e arraste ou pelos pontos inicial e final.
+- Ao concluir, libera o cartão de agradecimento `exemplos/assets/Valeu, 2026! Nos Vemos em 2027.png`. A conclusão é guardada em um cookie local por código e navegador por até um ano; não é enviada ao servidor.
+- `desafio-palavras.css` concentra os estilos adaptáveis para telas menores. `acesso.html` carrega o módulo e seus estilos junto da página pública.
 
 ### Links externos opcionais
 

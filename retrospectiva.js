@@ -12,11 +12,15 @@
   var emptyAccess = document.getElementById("emptyAccess");
   var personalMessage = document.getElementById("personalMessage");
   var surpriseDialog = document.getElementById("surpriseDialog");
+  var wordSearchPanel = document.getElementById("wordSearchPanel");
+  var wordSearchInvite = document.getElementById("wordSearchInvite");
+  var wordSearchReward = document.getElementById("wordSearchReward");
   var releasePanel = document.getElementById("releasePanel");
   var releaseTitle = document.getElementById("releaseTitle");
   var releaseMessage = document.getElementById("releaseMessage");
   var releaseDateLabel = document.getElementById("releaseDateLabel");
   var collaboratorsLoaded = false;
+  var currentAccessCode = "";
   var releaseConfig = String(window.GI_RETROSPECTIVE_RELEASE_AT || "").trim();
   var releaseTimestamp = releaseConfig ? Date.parse(releaseConfig) : null;
   var releaseConfigInvalid = Boolean(releaseConfig) &&
@@ -246,6 +250,10 @@
     document.getElementById("welcomeTitle").textContent = "Olá, " + person.nome + "!";
     document.getElementById("welcomeSector").textContent = "Setor: " + person.setor;
     personalMessage.hidden = personalMessageRecipients.indexOf(normalize(person.nome)) === -1;
+    wordSearchPanel.hidden = true;
+    wordSearchInvite.hidden = false;
+    wordSearchReward.hidden = true;
+    currentAccessCode = String(person.codigo || "").replace(/\D/g, "");
     videoGrid.innerHTML = "";
 
     var allowed = permissions.filter(function (key) {
@@ -292,6 +300,9 @@
     resultSection.hidden = true;
     accessPanel.hidden = false;
     personalMessage.hidden = true;
+    wordSearchPanel.hidden = true;
+    wordSearchInvite.hidden = true;
+    wordSearchReward.hidden = true;
     surpriseDialog.close();
     videoGrid.innerHTML = "";
     codeInputs.forEach(function (input) {
@@ -312,5 +323,24 @@
 
   document.getElementById("printSurprise").addEventListener("click", function () {
     window.print();
+  });
+
+  document.getElementById("openChallengeReward").addEventListener("click", function () {
+    surpriseDialog.showModal();
+  });
+
+  document.getElementById("openWordSearch").addEventListener("click", function () {
+    wordSearchInvite.hidden = true;
+    wordSearchPanel.hidden = false;
+    if (window.DesafioPalavras) {
+      window.DesafioPalavras.mount({
+        container: document.getElementById("wordSearchContent"),
+        codigo: currentAccessCode,
+        onComplete: function () {
+          wordSearchReward.hidden = false;
+        }
+      });
+    }
+    wordSearchPanel.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 })();

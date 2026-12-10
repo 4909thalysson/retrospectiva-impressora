@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="retrospectiva.css">
+  <link rel="stylesheet" href="desafio-palavras.css">
 </head>
 <body>
   <header class="public-header">
@@ -78,6 +79,47 @@
         <button class="text-button" id="changeUser" type="button">Trocar identificação</button>
       </div>
 
+      <div class="content-heading">
+        <span class="step-number">02</span>
+        <div>
+          <h2>Suas retrospectivas</h2>
+          <p>Assista às apresentações interativas liberadas para você.</p>
+        </div>
+      </div>
+      <div class="video-grid" id="videoGrid" aria-label="Apresentações da retrospectiva"></div>
+      <p class="empty-access" id="emptyAccess" hidden>
+        Não há retrospectivas liberadas para este cadastro no momento. Se acredita que isso está incorreto, procure a equipe de Gestão da Informação / TI.
+      </p>
+
+      <section class="word-search-panel" id="wordSearchPanel" aria-labelledby="wordSearchTitle" hidden>
+        <div class="content-heading">
+          <span class="step-number">03</span>
+          <div>
+            <h2 id="wordSearchTitle">Caça-palavras</h2>
+            <p>Encontre as três palavras escondidas. Elas podem estar na horizontal, vertical ou diagonal.</p>
+          </div>
+        </div>
+        <div class="word-search-content" id="wordSearchContent"></div>
+      </section>
+
+      <article class="word-search-invite" id="wordSearchInvite">
+        <div>
+          <p class="eyebrow">AINDA NÃO ACABOU!</p>
+          <h3>Nossa retrospectiva está chegando ao fim, mas ainda temos uma missão para você.</h3>
+          <p>Encare o desafio, encontre as palavras e descubra o que vem a seguir!</p>
+        </div>
+        <button class="surprise-button" id="openWordSearch" type="button">Abrir caça-palavras</button>
+      </article>
+
+      <article class="word-search-reward" id="wordSearchReward" hidden>
+        <div>
+          <p class="eyebrow">CAÇA-PALAVRAS CONCLUÍDO</p>
+          <h3>Você encontrou todas as palavras!</h3>
+          <p>Seu cartão de agradecimento está liberado.</p>
+        </div>
+        <button class="surprise-button" id="openChallengeReward" type="button">Abrir cartão</button>
+      </article>
+
       <article class="personal-message" id="personalMessage" aria-labelledby="personalMessageTitle" hidden>
         <p class="eyebrow">UMA MENSAGEM PARA VOCÊS</p>
         <h3 id="personalMessageTitle">Antes de encerrar esta retrospectiva, gostaria de deixar algumas palavras.</h3>
@@ -98,33 +140,22 @@
         </div>
         <img
           class="surprise-image"
-          src="exemplos/assets/Emblema%20CAMBA%C3%8D%20com%20Capacete%20Branco.png"
-          alt="Emblema CAMBAÍ com um piloto segurando um troféu"
+          src="exemplos/assets/Valeu%2C%202026!%20Nos%20Vemos%20em%202027.png"
+          alt="Cartão: Valeu, 2026! Nos vemos em 2027"
         >
         <div class="surprise-actions">
           <a
             class="video-action"
-            href="exemplos/assets/Emblema%20CAMBA%C3%8D%20com%20Capacete%20Branco.png"
-            download="Emblema-CAMBAI.png"
+            href="exemplos/assets/Valeu%2C%202026!%20Nos%20Vemos%20em%202027.png"
+            download="Valeu-2026.png"
           >Baixar imagem</a>
           <button class="surprise-button" id="printSurprise" type="button">Imprimir</button>
         </div>
       </dialog>
-
-      <div class="content-heading">
-        <span class="step-number">02</span>
-        <div>
-          <h2>Suas retrospectivas</h2>
-          <p>Assista às apresentações interativas liberadas para você.</p>
-        </div>
-      </div>
-      <div class="video-grid" id="videoGrid" aria-label="Apresentações da retrospectiva"></div>
-      <p class="empty-access" id="emptyAccess" hidden>
-        Não há retrospectivas liberadas para este cadastro no momento. Se acredita que isso está incorreto, procure a equipe de Gestão da Informação / TI.
-      </p>
     </section>
 
   <script src="config-publico.js"></script>
   <script src="retrospectiva.js"></script>
+  <script src="desafio-palavras.js"></script>
 </body>
 </html>

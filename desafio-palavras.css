@@ -1,0 +1,24 @@
+.word-search-panel{margin:28px 0 20px;padding:clamp(20px,4vw,30px);border:1px solid #303b49;border-radius:16px;background:linear-gradient(145deg,#17202b,#10151e)}
+.word-search-panel .content-heading{margin:0 0 16px}
+.word-search-content{display:grid;justify-items:center;gap:12px}
+.word-search-words{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0;color:#aab6c5;font-size:12px}
+.word-search-words span{padding:7px 10px;border:1px solid #394657;border-radius:999px;color:#f3f5f8;font-weight:700;letter-spacing:.06em}
+.word-search-words span.is-found{border-color:#c8ff3d;background:#c8ff3d;color:#12170b;text-decoration:line-through}
+.word-search-help{max-width:540px;margin:0;color:#9ba8ba;text-align:center;font-size:12px;line-height:1.6}
+.word-search-grid{display:grid;grid-template-columns:repeat(10,minmax(28px,42px));gap:4px;padding:10px;border:1px solid #303b49;border-radius:12px;background:#0b111a;touch-action:none;user-select:none}
+.word-search-cell{display:grid;place-items:center;aspect-ratio:1;padding:0;border:1px solid #293544;border-radius:7px;background:#151e29;color:#f3f5f8;font:700 clamp(12px,2.8vw,17px) "DM Sans",sans-serif;cursor:pointer;touch-action:none}
+.word-search-cell:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.word-search-cell.is-selected{border-color:var(--cyan);background:#16404c;color:#fff}
+.word-search-cell.is-found{border-color:var(--lime);background:#c8ff3d;color:#12170b}
+.word-search-status{min-height:18px;margin:0;color:#aab6c5;text-align:center;font-size:12px;line-height:1.5}
+.word-search-invite,.word-search-reward{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:24px 0 28px;padding:18px 22px;border:1px solid #52613b;border-radius:14px;background:linear-gradient(120deg,#1c2a1a,#131a1e)}
+.word-search-invite h3,.word-search-reward h3{margin:8px 0;color:var(--text);font:700 20px "Bricolage Grotesque","DM Sans",sans-serif}
+.word-search-invite p:not(.eyebrow),.word-search-reward p:not(.eyebrow){margin:0;color:#aab6c5;font-size:13px;line-height:1.5}
+.word-search-invite .surprise-button,.word-search-reward .surprise-button{flex:none;margin:0}
+
+@media(max-width:650px){
+  .word-search-grid{grid-template-columns:repeat(10,minmax(24px,1fr));width:min(100%,420px);gap:3px;padding:7px}
+  .word-search-cell{border-radius:5px}
+  .word-search-invite,.word-search-reward{align-items:stretch;flex-direction:column}
+  .word-search-invite .surprise-button,.word-search-reward .surprise-button{width:100%}
+}
