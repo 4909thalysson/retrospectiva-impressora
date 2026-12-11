@@ -78,6 +78,78 @@
         <button class="text-button" id="changeUser" type="button">Trocar identificação</button>
       </div>
 
+      
+      <section class="survey-invite" id="surveyInvite" aria-labelledby="surveyInviteTitle">
+        <div class="survey-invite-copy">
+          <span class="survey-invite-icon" aria-hidden="true">✳</span>
+          <div>
+            <p class="eyebrow">SUA OPINIÃO IMPORTA</p>
+            <h3 id="surveyInviteTitle">Como foi sua experiência?</h3>
+            <p>Conte para nós o que achou da Retrospectiva TI 2026. Sua opinião nos ajudará a avaliar a realização de uma nova edição.</p>
+          </div>
+        </div>
+        <button class="survey-open-button" id="openSurvey" type="button">Responder pesquisa <span aria-hidden="true">↗</span></button>
+      </section>
+
+      <dialog class="survey-dialog" id="surveyDialog" aria-labelledby="surveyTitle">
+        <div class="survey-dialog-header">
+          <div>
+            <p class="eyebrow">PESQUISA · RETROSPECTIVA TI 2026</p>
+            <h2 id="surveyTitle">Queremos ouvir você!</h2>
+            <p class="survey-description">Sua avaliação contribuirá para decidir sobre uma possível nova edição.</p>
+          </div>
+          <button class="survey-close-button" id="closeSurvey" type="button" aria-label="Fechar pesquisa">×</button>
+        </div>
+        <form class="survey-form" id="surveyForm" action="https://formspree.io/f/mjyryred" method="POST">
+          <input type="hidden" name="nome_colaborador" id="surveyCollaboratorName">
+          <input type="hidden" name="codigo_colaborador" id="surveyCollaboratorCode">
+          <input type="hidden" name="setor_colaborador" id="surveyCollaboratorSector">
+          <input type="hidden" name="_subject" value="Nova avaliação — Retrospectiva TI 2026">
+          <fieldset class="survey-question">
+            <legend><span class="survey-question-number">01</span> Em uma escala de 1 a 5, como foi sua experiência com a dinâmica?</legend>
+            <div class="rating-options" role="group" aria-label="Avaliação de 1 a 5">
+              <label class="rating-option"><input type="radio" name="avaliacao" value="1" required><span>1</span></label>
+              <label class="rating-option"><input type="radio" name="avaliacao" value="2"><span>2</span></label>
+              <label class="rating-option"><input type="radio" name="avaliacao" value="3"><span>3</span></label>
+              <label class="rating-option"><input type="radio" name="avaliacao" value="4"><span>4</span></label>
+              <label class="rating-option"><input type="radio" name="avaliacao" value="5"><span>5</span></label>
+            </div>
+            <div class="rating-ends"><span>Muito ruim</span><span>Excelente</span></div>
+          </fieldset>
+          <fieldset class="survey-question">
+            <legend><span class="survey-question-number">02</span> O que você mais gostou na ação?</legend>
+            <div class="survey-check-options">
+              <label>
+                <input type="checkbox" name="pontos_positivos" value="Relembrar os acontecimentos do ano">
+                <span>Relembrar os acontecimentos do ano</span>
+              </label>
+
+              <label>
+                <input type="checkbox" name="pontos_positivos" value="A interação com a equipe de TI">
+                <span>A interação com a equipe de TI</span>
+              </label>
+
+              <label>
+                <input type="checkbox" name="pontos_positivos" value="Os cartões e a dinâmica da ação">
+                <span>Os cartões e a dinâmica da ação</span>
+              </label>
+
+              <label>
+                <input type="checkbox" name="pontos_positivos" value="A experiência como um todo">
+                <span>A experiência como um todo</span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="survey-question">
+            <legend><span class="survey-question-number">03</span> O que você gostaria de ver em uma próxima edição?</legend>
+            <textarea id="surveySuggestion" name="sugestao" rows="3" maxlength="600" placeholder="Compartilhe sua ideia ou sugestão (opcional)..."></textarea>
+          </fieldset>
+          <p class="survey-status" id="surveyStatus" role="status" aria-live="polite"></p>
+          <button class="survey-submit-button" type="submit">Enviar avaliação <span aria-hidden="true">↗</span></button>
+          <p class="survey-footnote">Leva aproximadamente 1 minuto para responder.</p>
+        </form>
+      </dialog>
+
       <article class="personal-message" id="personalMessage" aria-labelledby="personalMessageTitle" hidden>
         <p class="eyebrow">UMA MENSAGEM PARA VOCÊS</p>
         <h3 id="personalMessageTitle">Antes de encerrar esta retrospectiva, gostaria de deixar algumas palavras.</h3>

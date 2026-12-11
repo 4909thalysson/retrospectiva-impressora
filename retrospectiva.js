@@ -2,6 +2,45 @@
   "use strict";
 
   var collaborators = [];
+  var currentPerson = null;
+  var surveySubmitting = false;
+  var surveySubmittedCodes = Object.create(null);
+  var SURVEY_STORAGE_PREFIX = "gi_retrospectiva_ti_2026_pesquisa_enviada_";
+
+  function hasSurveyBeenSubmitted(code) {
+    var normalizedCode = String(code || "").replace(/\D/g, "");
+    if (!normalizedCode) return false;
+    try {
+      return window.localStorage.getItem(SURVEY_STORAGE_PREFIX + normalizedCode) === "1";
+    } catch (error) {
+      return Boolean(surveySubmittedCodes[normalizedCode]);
+    }
+  }
+
+  function markSurveyAsSubmitted(code) {
+    var normalizedCode = String(code || "").replace(/\D/g, "");
+    if (!normalizedCode) return;
+    surveySubmittedCodes[normalizedCode] = true;
+    try {
+      window.localStorage.setItem(SURVEY_STORAGE_PREFIX + normalizedCode, "1");
+    } catch (error) {
+      // A trava em memória continua ativa caso o navegador bloqueie o armazenamento.
+    }
+  }
+
+  function updateSurveyAvailability(person) {
+    if (!person) return;
+    var submitted = hasSurveyBeenSubmitted(person.codigo);
+    var surveyInvite = document.getElementById("surveyInvite");
+
+    // A pesquisa inteira desaparece depois que o envio é confirmado.
+    if (surveyInvite) surveyInvite.hidden = submitted;
+
+    if (openSurveyButton) {
+      openSurveyButton.disabled = submitted;
+      openSurveyButton.setAttribute("aria-disabled", submitted ? "true" : "false");
+    }
+  }
   var form = document.getElementById("accessForm");
   var codeInputs = Array.prototype.slice.call(document.querySelectorAll(".code-digit"));
   var accessButton = document.getElementById("accessButton");
@@ -239,6 +278,9 @@
   }
 
   function showRetrospective(person) {
+    currentPerson = person;
+    syncSurveyIdentity(person);
+    updateSurveyAvailability(person);
     var permissions = Array.isArray(person.retrospectivas) ? person.retrospectivas : [];
     var videoConfig = window.GI_RETROSPECTIVAS_VIDEOS || {};
     var personalMessageRecipients = ["jason leonel lima de souza", "rafael lima pacheco"];
@@ -289,6 +331,10 @@
   });
 
   document.getElementById("changeUser").addEventListener("click", function () {
+    currentPerson = null;
+    var surveyDialog = document.getElementById("surveyDialog");
+    if (surveyDialog && surveyDialog.open) surveyDialog.close();
+    resetSurveyFormState();
     resultSection.hidden = true;
     accessPanel.hidden = false;
     personalMessage.hidden = true;
@@ -309,6 +355,139 @@
   document.getElementById("closeSurprise").addEventListener("click", function () {
     surpriseDialog.close();
   });
+
+
+  // Pesquisa de satisfação integrada ao Formspree.
+  var surveyDialog = document.getElementById("surveyDialog");
+  var openSurveyButton = document.getElementById("openSurvey");
+  var closeSurveyButton = document.getElementById("closeSurvey");
+  var surveyForm = document.getElementById("surveyForm");
+  var surveyStatus = document.getElementById("surveyStatus");
+  var surveySubmitButton = surveyForm ? surveyForm.querySelector('[type="submit"]') : null;
+  var FORMSPREE_ENDPOINT = "https://formspree.io/f/mjyryred";
+
+  function syncSurveyIdentity(person) {
+    if (!surveyForm || !person) return;
+    surveyForm.elements.nome_colaborador.value = person.nome || "";
+    surveyForm.elements.codigo_colaborador.value = String(person.codigo || "").replace(/\D/g, "");
+    surveyForm.elements.setor_colaborador.value = person.setor || "";
+    surveyForm.dataset.collaboratorCode = String(person.codigo || "").replace(/\D/g, "");
+  }
+
+  function resetSurveyFormState() {
+    if (!surveyForm) return;
+    surveySubmitting = false;
+    surveyForm.reset();
+    surveyForm.querySelectorAll("input, textarea, button").forEach(function (field) {
+      field.disabled = false;
+    });
+    if (surveyStatus) {
+      surveyStatus.textContent = "";
+      surveyStatus.classList.remove("is-error", "is-success");
+    }
+    if (surveySubmitButton) {
+      surveySubmitButton.disabled = false;
+      surveySubmitButton.textContent = "Enviar avaliação ↗";
+    }
+    if (currentPerson) syncSurveyIdentity(currentPerson);
+  }
+
+  if (openSurveyButton && surveyDialog) {
+    openSurveyButton.addEventListener("click", function () {
+      if (!currentPerson || hasSurveyBeenSubmitted(currentPerson.codigo)) {
+        if (currentPerson) updateSurveyAvailability(currentPerson);
+        return;
+      }
+      syncSurveyIdentity(currentPerson);
+      surveyDialog.showModal();
+    });
+  }
+
+  if (closeSurveyButton && surveyDialog) {
+    closeSurveyButton.addEventListener("click", function () {
+      surveyDialog.close();
+    });
+  }
+
+  if (surveyDialog) {
+    surveyDialog.addEventListener("click", function (event) {
+      if (event.target === surveyDialog) surveyDialog.close();
+    });
+  }
+
+  if (surveyForm) {
+    surveyForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      if (!currentPerson) {
+        surveyStatus.textContent = "Não foi possível identificar o colaborador. Feche a pesquisa e acesse novamente com seu código.";
+        surveyStatus.classList.add("is-error");
+        return;
+      }
+
+      var collaboratorCode = String(currentPerson.codigo || "").replace(/\D/g, "");
+      if (hasSurveyBeenSubmitted(collaboratorCode)) {
+        surveyStatus.textContent = "Esta avaliação já foi enviada anteriormente.";
+        surveyStatus.classList.add("is-success");
+        return;
+      }
+
+      if (surveySubmitting || !surveyForm.reportValidity()) return;
+
+      syncSurveyIdentity(currentPerson);
+      surveySubmitting = true;
+      surveySubmitButton.disabled = true;
+      surveySubmitButton.textContent = "Enviando...";
+      surveyStatus.textContent = "";
+      surveyStatus.classList.remove("is-error", "is-success");
+
+      fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        body: new FormData(surveyForm),
+        headers: { "Accept": "application/json" }
+      })
+        .then(function (response) {
+          return response.json().catch(function () {
+            return {};
+          }).then(function (payload) {
+            if (!response.ok) {
+              var detail = payload.errors && payload.errors.length
+                ? payload.errors.map(function (item) { return item.message; }).join(" ")
+                : "Não foi possível enviar sua avaliação.";
+              throw new Error(detail);
+            }
+            return payload;
+          });
+        })
+        .then(function () {
+          markSurveyAsSubmitted(collaboratorCode);
+          updateSurveyAvailability(currentPerson);
+
+          surveyStatus.textContent = "Obrigado pela participação! Sua avaliação foi enviada com sucesso.";
+          surveyStatus.classList.add("is-success");
+
+          surveySubmitButton.textContent = "Avaliação enviada ✓";
+
+          surveyForm.querySelectorAll("input, textarea").forEach(function (field) {
+            field.disabled = true;
+          });
+
+          // Fecha o modal após 2 segundos
+          setTimeout(function () {
+            if (surveyDialog && surveyDialog.open) surveyDialog.close();
+          }, 2000);
+        })
+        .catch(function (error) {
+          surveyStatus.textContent = error.message || "Ocorreu um erro ao enviar. Tente novamente.";
+          surveyStatus.classList.add("is-error");
+          surveySubmitButton.disabled = false;
+          surveySubmitButton.textContent = "Tentar novamente ↻";
+        })
+        .finally(function () {
+          surveySubmitting = false;
+        });
+    });
+  }
 
   document.getElementById("printSurprise").addEventListener("click", function () {
     window.print();
