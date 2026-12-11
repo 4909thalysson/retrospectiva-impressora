@@ -36,6 +36,7 @@
     'Gestão da Informação': ['GI | TI'],
     'Marketing': ['Marketing'],
     'Planejamento & Controladoria': ['Planej e Controle'],
+    'Produção IBS': ['Produção Armazém'],
     'Produção Campo': ['Produção Campo'],
     'Qualidade Laboratório': ['Laboratório Pulsa', 'CQB', 'Qualidade', 'Qualidade / Produção'],
     'Recepção': ['Recepção'],
